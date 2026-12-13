@@ -8,6 +8,7 @@
 #include "sensor_data.h"
 #include "sht31.h"
 #include "soil_sensor.h"
+#include "wifi_manager.h"
 
 #define SENSOR_PERIOD_MS   5000
 #define READING_QUEUE_LEN  10
@@ -58,6 +59,9 @@ static void monitor_task(void *arg)
             continue;
         }
 
+        ESP_LOGI(TAG, "Wi-Fi: %s",
+                 wifi_manager_is_connected() ? "CONNECTED" : "DISCONNECTED");
+
         if (reading.climate_valid) {
             ESP_LOGI(TAG, "Temp: %.2f C | Humidity: %.2f %%RH",
                      reading.temperature_c, reading.humidity_pct);
@@ -85,7 +89,7 @@ static void monitor_task(void *arg)
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Smart Plant Monitoring - sensing and monitoring");
+    ESP_LOGI(TAG, "Smart Plant Monitoring - sensing, monitoring and Wi-Fi");
 
     if (soil_sensor_init() != ESP_OK) {
         ESP_LOGE(TAG, "Soil sensor init failed");
@@ -104,4 +108,9 @@ void app_main(void)
 
     xTaskCreate(monitor_task, "monitor_task", 4096, NULL, 4, NULL);
     xTaskCreate(sensor_task,  "sensor_task",  4096, NULL, 5, NULL);
+
+    /* Wi-Fi problems must never stop local sensing. */
+    if (wifi_manager_init() != ESP_OK) {
+        ESP_LOGE(TAG, "Wi-Fi init failed, continuing with local monitoring only");
+    }
 }

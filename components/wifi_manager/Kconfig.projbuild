@@ -1,0 +1,16 @@
+menu "Smart Plant Monitoring"
+
+    config PLANT_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Name of the Wi-Fi network. Stored only in the local
+            sdkconfig file, which is excluded from Git.
+
+    config PLANT_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+        help
+            Password of the Wi-Fi network. Leave empty for an open network.
+
+endmenu
