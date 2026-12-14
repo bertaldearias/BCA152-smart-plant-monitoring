@@ -1,0 +1,16 @@
+menu "Smart Plant Notifications"
+
+    config PLANT_TELEGRAM_BOT_TOKEN
+        string "Telegram bot token"
+        default ""
+        help
+            Token from BotFather. Stored only in the local sdkconfig
+            file, which is excluded from Git.
+
+    config PLANT_TELEGRAM_CHAT_ID
+        string "Telegram chat ID"
+        default ""
+        help
+            Chat ID of the authorized recipient.
+
+endmenu
