@@ -10,6 +10,7 @@
 #include "discord.h"
 #include "notify_message.h"
 #include "notify_policy.h"
+#include "ntfy.h"
 #include "telegram.h"
 #include "wifi_manager.h"
 
@@ -27,10 +28,16 @@ typedef struct {
     channel_send_fn send;
 } channel_t;
 
+static esp_err_t ntfy_send_wrapper(const char *message)
+{
+    return ntfy_send_text("Smart Plant Monitoring", message);
+}
+
 /* Add new delivery channels here. */
 static const channel_t s_channels[] = {
     { "telegram", telegram_send_text },
     { "discord",  discord_send_text  },
+    { "ntfy",     ntfy_send_wrapper  },
 };
 #define NUM_CHANNELS (sizeof(s_channels) / sizeof(s_channels[0]))
 

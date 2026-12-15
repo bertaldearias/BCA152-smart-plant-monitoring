@@ -1,6 +1,7 @@
 idf_component_register(
     SRCS "telegram.c"
          "discord.c"
+         "ntfy.c"
          "notify_policy.c"
          "notify_message.c"
          "notifier.c"

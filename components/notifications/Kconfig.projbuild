@@ -33,4 +33,18 @@ menu "Smart Plant Notifications"
             Secret webhook URL of the Discord channel. Stored only in the
             local sdkconfig file, which is excluded from Git.
 
+    config PLANT_NTFY_SERVER
+        string "ntfy server URL"
+        default "https://ntfy.sh"
+        help
+            Base URL of the ntfy server, without a trailing slash.
+
+    config PLANT_NTFY_TOPIC
+        string "ntfy topic"
+        default ""
+        help
+            Long random topic name. On the public server, anyone who knows
+            the topic can read it, so it is stored only in the local
+            sdkconfig file, which is excluded from Git.
+
 endmenu
