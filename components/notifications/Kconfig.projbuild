@@ -1,5 +1,18 @@
 menu "Smart Plant Notifications"
 
+    config PLANT_ID
+        string "Plant / device identifier"
+        default "PLANT_01"
+        help
+            Identifier included in every notification message.
+
+    config PLANT_NOTIFY_COOLDOWN_MIN
+        int "Cool-down for repeated identical alerts (minutes)"
+        range 1 1440
+        default 15
+        help
+            An identical alert is not sent again within this period.
+
     config PLANT_TELEGRAM_BOT_TOKEN
         string "Telegram bot token"
         default ""
@@ -12,5 +25,12 @@ menu "Smart Plant Notifications"
         default ""
         help
             Chat ID of the authorized recipient.
+
+    config PLANT_DISCORD_WEBHOOK_URL
+        string "Discord webhook URL"
+        default ""
+        help
+            Secret webhook URL of the Discord channel. Stored only in the
+            local sdkconfig file, which is excluded from Git.
 
 endmenu

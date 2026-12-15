@@ -1,3 +1,5 @@
+#include <time.h>
+
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -5,6 +7,7 @@
 #include "freertos/task.h"
 
 #include "monitoring.h"
+#include "notifier.h"
 #include "sensor_data.h"
 #include "sht31.h"
 #include "soil_sensor.h"
@@ -80,16 +83,39 @@ static void monitor_task(void *arg)
                  reading.soil_raw, pct,
                  soil_state_name(observed), soil_state_name(tracker.confirmed));
 
+        soil_state_t previous = tracker.confirmed;
+
         if (soil_tracker_update(&tracker, observed)) {
             ESP_LOGI(TAG, "*** CONFIRMED STATE CHANGE -> %s ***",
                      soil_state_name(tracker.confirmed));
+
+            notify_event_t ev = {0};
+            if (previous == SOIL_STATE_UNKNOWN) {
+                ev.type = NOTIFY_STATUS_REPORT;
+            } else if (tracker.confirmed == SOIL_STATE_DRY ||
+                       tracker.confirmed == SOIL_STATE_WET) {
+                ev.type = NOTIFY_ALERT;
+            } else {
+                ev.type = NOTIFY_RECOVERY;
+            }
+
+            ev.soil_state    = tracker.confirmed;
+            ev.soil_percent  = pct;
+            ev.soil_raw      = reading.soil_raw;
+            ev.temperature_c = reading.temperature_c;
+            ev.humidity_pct  = reading.humidity_pct;
+            ev.climate_valid = reading.climate_valid;
+            ev.wall_time     = time(NULL);
+            ev.uptime_us     = reading.timestamp_us;
+
+            notifier_post(&ev);
         }
     }
 }
 
 void app_main(void)
 {
-    ESP_LOGI(TAG, "Smart Plant Monitoring - sensing, monitoring and Wi-Fi");
+    ESP_LOGI(TAG, "Smart Plant Monitoring - sensing, monitoring, Wi-Fi and notifications");
 
     if (soil_sensor_init() != ESP_OK) {
         ESP_LOGE(TAG, "Soil sensor init failed");
@@ -104,6 +130,10 @@ void app_main(void)
     if (s_reading_queue == NULL) {
         ESP_LOGE(TAG, "Failed to create reading queue");
         return;
+    }
+
+    if (notifier_init() != ESP_OK) {
+        ESP_LOGE(TAG, "Notifier init failed, continuing without notifications");
     }
 
     xTaskCreate(monitor_task, "monitor_task", 4096, NULL, 4, NULL);
