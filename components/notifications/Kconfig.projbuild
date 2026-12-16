@@ -47,4 +47,23 @@ menu "Smart Plant Notifications"
             the topic can read it, so it is stored only in the local
             sdkconfig file, which is excluded from Git.
 
+    config PLANT_GMAIL_ADDRESS
+        string "Gmail address (sender)"
+        default ""
+        help
+            Google account that owns the app password.
+
+    config PLANT_GMAIL_APP_PASSWORD
+        string "Gmail app password"
+        default ""
+        help
+            16-character Google app password, without spaces. Stored only
+            in the local sdkconfig file, which is excluded from Git.
+
+    config PLANT_GMAIL_RECIPIENT
+        string "Gmail recipient (optional)"
+        default ""
+        help
+            Recipient address. If empty, the email is sent to the sender.
+
 endmenu

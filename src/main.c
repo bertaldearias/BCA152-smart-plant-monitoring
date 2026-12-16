@@ -11,6 +11,7 @@
 #include "sensor_data.h"
 #include "sht31.h"
 #include "soil_sensor.h"
+#include "time_sync.h"
 #include "wifi_manager.h"
 
 #define SENSOR_PERIOD_MS   5000
@@ -62,8 +63,9 @@ static void monitor_task(void *arg)
             continue;
         }
 
-        ESP_LOGI(TAG, "Wi-Fi: %s",
-                 wifi_manager_is_connected() ? "CONNECTED" : "DISCONNECTED");
+        ESP_LOGI(TAG, "Wi-Fi: %s | Clock: %s",
+                 wifi_manager_is_connected() ? "CONNECTED" : "DISCONNECTED",
+                 time_sync_is_synced() ? "SYNCED" : "NOT SYNCED");
 
         if (reading.climate_valid) {
             ESP_LOGI(TAG, "Temp: %.2f C | Humidity: %.2f %%RH",
@@ -142,5 +144,11 @@ void app_main(void)
     /* Wi-Fi problems must never stop local sensing. */
     if (wifi_manager_init() != ESP_OK) {
         ESP_LOGE(TAG, "Wi-Fi init failed, continuing with local monitoring only");
+        return;
+    }
+
+    /* Needs the network stack created by wifi_manager_init(). */
+    if (time_sync_init() != ESP_OK) {
+        ESP_LOGE(TAG, "Time sync init failed, messages will show uptime instead");
     }
 }

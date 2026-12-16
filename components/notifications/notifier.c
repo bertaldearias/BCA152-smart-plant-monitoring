@@ -8,6 +8,7 @@
 #include "sdkconfig.h"
 
 #include "discord.h"
+#include "gmail.h"
 #include "notify_message.h"
 #include "notify_policy.h"
 #include "ntfy.h"
@@ -28,6 +29,11 @@ typedef struct {
     channel_send_fn send;
 } channel_t;
 
+static esp_err_t gmail_send_wrapper(const char *message)
+{
+    return gmail_send_text("Smart Plant Monitoring Notification", message);
+}
+
 static esp_err_t ntfy_send_wrapper(const char *message)
 {
     return ntfy_send_text("Smart Plant Monitoring", message);
@@ -35,6 +41,7 @@ static esp_err_t ntfy_send_wrapper(const char *message)
 
 /* Add new delivery channels here. */
 static const channel_t s_channels[] = {
+    { "gmail",    gmail_send_wrapper },
     { "telegram", telegram_send_text },
     { "discord",  discord_send_text  },
     { "ntfy",     ntfy_send_wrapper  },
