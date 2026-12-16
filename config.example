@@ -1,0 +1,26 @@
+# config.example - placeholders only. NEVER put real secrets in this file.
+#
+# How to use:
+#   1. Run: pio run -t menuconfig   (or edit sdkconfig.esp32dev directly)
+#   2. Copy the lines below to the end of sdkconfig.esp32dev
+#   3. Replace every placeholder with your own value
+#   4. sdkconfig.esp32dev is listed in .gitignore and must never be committed
+
+# Wi-Fi (2.4 GHz network only)
+CONFIG_PLANT_WIFI_SSID="YOUR_WIFI_NAME"
+CONFIG_PLANT_WIFI_PASSWORD="YOUR_WIFI_PASSWORD"
+
+# Gmail SMTP (Google App Password, 16 characters, no spaces)
+CONFIG_PLANT_GMAIL_ADDRESS="your_address@gmail.com"
+CONFIG_PLANT_GMAIL_APP_PASSWORD="YOUR_16_CHAR_APP_PASSWORD"
+CONFIG_PLANT_GMAIL_RECIPIENT=""
+
+# Telegram Bot API
+CONFIG_PLANT_TELEGRAM_BOT_TOKEN="YOUR_BOT_TOKEN"
+CONFIG_PLANT_TELEGRAM_CHAT_ID="YOUR_CHAT_ID"
+
+# Discord webhook
+CONFIG_PLANT_DISCORD_WEBHOOK_URL="YOUR_WEBHOOK_URL"
+
+# ntfy push notifications (long random topic name)
+CONFIG_PLANT_NTFY_TOPIC="YOUR_RANDOM_TOPIC"

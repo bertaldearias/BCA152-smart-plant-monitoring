@@ -1,0 +1,8 @@
+# Safe defaults only. No secrets in this file.
+CONFIG_PLANT_ID="PLANT_01"
+CONFIG_PLANT_NOTIFY_COOLDOWN_MIN=15
+CONFIG_PLANT_NTFY_SERVER="https://ntfy.sh"
+
+# TLS certificate verification for all HTTPS and SMTP connections
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE=y
+CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y
